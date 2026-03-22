@@ -1,0 +1,3 @@
+继续上次的 OMSCS 6460 Storytelling App 项目。
+项目在 d:\OMSCS\6460\storytelling-app\，用 py app.py 启动，访问 http://127.0.0.1:5000。
+请先读取你的项目记忆再开始。

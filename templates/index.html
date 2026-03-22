@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Magic - Children's Story Generator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Floating stars decoration -->
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <span class="header-icon">&#x1F4D6;</span>
+      <h1 class="title">Story Magic</h1>
+      <p class="subtitle">✨ Type a few words and watch a story come to life! ✨</p>
+      <p class="project-credit">CS6460 Project &mdash; CK Wang</p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section card">
+      <label class="input-label" for="keywords">
+        🌟 What should the story be about?
+      </label>
+      <input
+        id="keywords"
+        class="keyword-input"
+        type="text"
+        placeholder="e.g. dragon, princess, forest, treasure"
+        maxlength="200"
+      />
+
+      <div class="suggestions">
+        <span class="suggestion-label">Try these:</span>
+        <button class="suggestion-chip" onclick="setSuggestion('rabbit, carrot, adventure')">🐰 rabbit & carrot</button>
+        <button class="suggestion-chip" onclick="setSuggestion('robot, friendship, moon')">🤖 robot & moon</button>
+        <button class="suggestion-chip" onclick="setSuggestion('mermaid, ocean, treasure')">🧜 mermaid & ocean</button>
+        <button class="suggestion-chip" onclick="setSuggestion('dinosaur, time travel, jungle')">🦕 dinosaur adventure</button>
+      </div>
+
+      <button id="generate-btn" class="generate-btn" onclick="generateStory()">
+        <span id="btn-text">✨ Create My Story!</span>
+        <span id="btn-spinner" class="spinner hidden"></span>
+      </button>
+
+      <!-- Magic loading animation -->
+      <div id="magic-loader" class="magic-loader hidden">
+        <span class="magic-icon">🪄</span>
+        <p>Weaving your magical story...</p>
+      </div>
+
+      <p id="error-msg" class="error-msg hidden"></p>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story-section" class="story-section card hidden">
+
+      <div class="story-header">
+        <span class="story-title-label">📖 Your Story</span>
+        <div class="tts-controls">
+          <button id="play-btn" class="tts-btn play-btn" onclick="playStory()">▶ Read Aloud</button>
+          <button id="pause-btn" class="tts-btn pause-btn hidden" onclick="pauseStory()">⏸ Pause</button>
+          <button id="stop-btn" class="tts-btn stop-btn" onclick="stopStory()">⏹ Stop</button>
+          <select id="voice-select" class="voice-select"></select>
+        </div>
+      </div>
+
+      <!-- Speed control -->
+      <div class="speed-control">
+        <label for="speed-range">🐢 Speed:</label>
+        <input type="range" id="speed-range" min="0.5" max="1.8" step="0.1" value="0.9"
+               oninput="document.getElementById('speed-val').textContent = this.value + 'x'" />
+        <span id="speed-val">0.9x</span>
+      </div>
+
+      <p id="warning-msg" class="warning-msg hidden"></p>
+
+      <!-- Story title -->
+      <h2 id="story-generated-title" class="story-generated-title"></h2>
+
+      <!-- Story illustration -->
+      <div class="story-illustration" id="illustration-wrap">
+        <canvas id="story-canvas" width="700" height="340"></canvas>
+      </div>
+
+      <!-- Story text -->
+      <div id="story-text" class="story-text"></div>
+
+      <button class="new-story-btn" onclick="resetForm()">
+        🌈 Write Another Story
+      </button>
+    </section>
+
+    <div class="footer-deco">⭐ 🌙 ✨ 🌟 💫</div>
+
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

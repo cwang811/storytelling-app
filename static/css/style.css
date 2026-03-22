@@ -1,0 +1,451 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body & Background ── */
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ffd6e7 0%, #ffe8b0 40%, #c8f0e0 100%);
+  overflow-x: hidden;
+  padding: 24px 16px 48px;
+  position: relative;
+}
+
+/* Floating decorations */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.18;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+body::before {
+  width: 320px; height: 320px;
+  background: #ff9de2;
+  top: -80px; left: -80px;
+  animation-delay: 0s;
+}
+body::after {
+  width: 260px; height: 260px;
+  background: #a0d8f1;
+  bottom: -60px; right: -60px;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-24px) scale(1.04); }
+}
+
+/* ── Container ── */
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Stars decoration ── */
+.stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50%       { opacity: 0.7; transform: scale(1.2) rotate(20deg); }
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.header-icon {
+  font-size: 72px;
+  display: block;
+  animation: bounce 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+.title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 3px 3px 0 #e05c99, 5px 7px 0 rgba(0,0,0,0.1);
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.95);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.project-credit {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 32px rgba(200,100,150,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  border: 3px solid rgba(255,255,255,0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ff9de2, #ffd966, #82e0aa, #85c1e9, #c39bd3);
+  border-radius: 28px 28px 0 0;
+}
+
+/* ── Input Section ── */
+.input-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.keyword-input {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  border: 3px solid #ffc0e0;
+  border-radius: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #444;
+  background: #fff9fc;
+}
+.keyword-input:focus {
+  border-color: #ff6bae;
+  box-shadow: 0 0 0 4px rgba(255,107,174,0.12);
+}
+.keyword-input::placeholder { color: #ccc; }
+
+/* ── Suggestions ── */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.suggestion-label {
+  font-size: 0.85rem;
+  color: #aaa;
+  font-weight: 700;
+}
+.suggestion-chip {
+  background: #fff0f8;
+  border: 2px solid #ffb3d9;
+  color: #e05c99;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.suggestion-chip:hover {
+  background: #ff6bae;
+  border-color: #ff6bae;
+  color: #fff;
+  transform: scale(1.06);
+}
+
+/* ── Generate Button ── */
+.generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 1.15rem;
+  font-family: 'Fredoka One', cursive;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6bae, #ff9f43);
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,107,174,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(255,107,174,0.5);
+}
+.generate-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* ── Spinner ── */
+.spinner {
+  width: 22px; height: 22px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Magic loading overlay ── */
+.magic-loader {
+  text-align: center;
+  padding: 20px 0 4px;
+}
+.magic-loader .magic-icon {
+  font-size: 48px;
+  display: block;
+  animation: wiggle 0.6s ease-in-out infinite alternate;
+}
+@keyframes wiggle {
+  0%   { transform: rotate(-10deg) scale(1); }
+  100% { transform: rotate(10deg) scale(1.15); }
+}
+.magic-loader p {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e05c99;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Error ── */
+.error-msg {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #fff0f5;
+  border: 2px solid #ffb3cc;
+  border-radius: 12px;
+  color: #c0392b;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ── Story Section ── */
+.story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.story-title-label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: #e05c99;
+}
+
+/* ── Story Illustration ── */
+.story-illustration {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.story-illustration canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  border: 3px solid #ffe0f0;
+}
+
+/* Story generated title */
+.story-generated-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.9rem;
+  color: #e05c99;
+  text-align: center;
+  margin-bottom: 14px;
+  line-height: 1.3;
+  text-shadow: 2px 2px 0 rgba(255,107,174,0.15);
+  letter-spacing: 0.5px;
+}
+
+/* ── TTS Controls ── */
+.tts-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tts-btn {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.tts-btn:hover { transform: scale(1.08); }
+.play-btn  { background: #55d68a; color: #fff; }
+.pause-btn { background: #ffa94d; color: #fff; }
+.stop-btn  { background: #ff6b81; color: #fff; }
+
+.voice-select {
+  padding: 6px 10px;
+  border: 2px solid #ffc0e0;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  cursor: pointer;
+  max-width: 160px;
+}
+
+/* Speed control */
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.speed-control label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #888;
+  white-space: nowrap;
+}
+.speed-control input[type=range] {
+  flex: 1;
+  accent-color: #ff6bae;
+}
+.speed-control span {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #e05c99;
+  min-width: 36px;
+}
+
+/* ── Warning ── */
+.warning-msg {
+  padding: 10px 14px;
+  background: #fffbe6;
+  border: 2px solid #ffe066;
+  border-radius: 12px;
+  color: #b7791f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* ── Story Text ── */
+.story-text {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: #444;
+  white-space: pre-wrap;
+  background: #fffafc;
+  border-radius: 16px;
+  padding: 22px 26px;
+  border: 2px solid #ffe0f0;
+}
+
+/* Highlight for read-along */
+.story-word {
+  display: inline;
+  transition: background 0.15s, border-radius 0.15s;
+  border-radius: 4px;
+  padding: 1px 2px;
+}
+.story-word.reading-highlight {
+  background: linear-gradient(120deg, #ffe066 0%, #ffb3d9 100%);
+  border-radius: 4px;
+  padding: 1px 2px;
+}
+
+/* ── New Story Button ── */
+.new-story-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  font-size: 1rem;
+  font-family: 'Fredoka One', cursive;
+  letter-spacing: 0.5px;
+  color: #e05c99;
+  background: #fff;
+  border: 3px solid #ffb3d9;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.new-story-btn:hover {
+  background: linear-gradient(135deg, #ff6bae, #ff9f43);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── Footer deco ── */
+.footer-deco {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 8px;
+  opacity: 0.5;
+  margin-top: 8px;
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .title { font-size: 2.2rem; }
+  .card { padding: 20px 18px; }
+  .story-header { flex-direction: column; align-items: flex-start; }
+  .tts-controls { gap: 6px; }
+  .voice-select { max-width: 120px; font-size: 0.75rem; }
+}
